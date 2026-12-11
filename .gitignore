@@ -1,0 +1,27 @@
+.gece-bekci.*
+.ilk-mesaj-*
+.playwright-mcp/
+ekran/
+node_modules
+test-results/
+playwright-report/
+
+dist/
+
+# Dahili süreç notları (yayınlanmaz)
+devir/
+GECE-BRIEF.md
+SABAH-RAPORU.md
+gelisim.md
+
+# iOS imza ve gizli dosyalar
+*.p8
+*.p12
+*.key
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.pem
+.env
+.env.*
+kiris-ios-signing/

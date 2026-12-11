@@ -1,0 +1,9 @@
+{
+  "appId": "com.tahabagatur.kiris",
+  "appName": "Kiriş",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#060a14"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "kiris",
+  "private": true,
+  "description": "Kiriş: çevrimdışı geleneksel okçuluk oyunu.",
+  "scripts": {
+    "serve": "python3 -m http.server 8931 --bind 127.0.0.1",
+    "test": "playwright test --config playwright.ios.config.js --workers=1",
+    "build": "vite build",
+    "ios:sync": "npm run build && cap sync ios",
+    "ios:open": "cap open ios",
+    "store:screenshots": "node tools/create-store-screenshots.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@capacitor/cli": "^9.0.0",
+    "@playwright/test": "1.58.2",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@capacitor-community/keep-awake": "^8.0.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.2"
+  }
+}
