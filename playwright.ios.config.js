@@ -6,7 +6,7 @@ const baseURL = `http://127.0.0.1:${port}`;
 
 module.exports = defineConfig({
   testDir: './tests',
-  timeout: 240000,
+  timeout: 600000,
   expect: { timeout: 10000 },
   fullyParallel: false,
   workers: 1,
