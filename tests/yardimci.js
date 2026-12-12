@@ -5,6 +5,8 @@ const { test: base, expect } = require('@playwright/test');
 
 const KAYIT_ANAHTARI = 'kiris_defter_v1';
 const TOPLAM_OK = 10;
+/** @type {WeakSet<object>} */
+const sahteSaatliler = new WeakSet();
 const SAHTE_BASLANGIC = new Date('2026-12-04T06:30:00+03:00').getTime();
 
 const test = base.extend({
@@ -37,7 +39,16 @@ const test = base.extend({
  * @param {{ sahteSaat?: boolean }} [secenek]
  */
 async function oyunuAc(page, { sahteSaat = false } = {}) {
-  if (sahteSaat) await page.clock.install({ time: SAHTE_BASLANGIC });
+  // KIRIS_CPU_YAVASLAT=6 gibi bir sayı: yavaş cihazı (CI makinesi, eski telefon) bu kadar kat yavaşlatarak sınar
+  const yavaslat = Number(process.env.KIRIS_CPU_YAVASLAT) || 1;
+  if (yavaslat > 1) {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: yavaslat });
+  }
+  if (sahteSaat) {
+    sahteSaatliler.add(page);
+    await page.clock.install({ time: SAHTE_BASLANGIC });
+  }
   await page.goto('/index.html');
   await expect(page.locator('#gameCanvas')).toBeVisible();
   if (sahteSaat) {
@@ -113,12 +124,28 @@ function yayNoktasi(page) {
   });
 }
 
-/** Basışla birlikte rehber, oyunun o taş için verdiği açıyı yazar ("... • 31° açı"); çekiş aynı açıda yapılır. @param {import('@playwright/test').Page} page */
-function verilenAci(page) {
-  return page.evaluate(() => {
-    const m = /(\d+)° açı/.exec((document.getElementById('guideMain') || {}).textContent || '');
-    return m ? Number(m[1]) : 26;
+/**
+ * Basışla birlikte rehber, oyunun o taş için verdiği açıyı yazar ("... • 31° açı", sonra "... • 31° nişan").
+ * Önceki taştan sonra kepaze yeni açıya yaylanarak gelir; yavaş makinede bu, basıştan sonra da sürer.
+ * Bu yüzden açı, art arda birkaç okumada değişmeyene (yerleşene) kadar beklenir; sonra çekiş o açıda yapılır.
+ * @param {import('@playwright/test').Page} page
+ */
+async function verilenAci(page) {
+  const oku = () => page.evaluate(() => {
+    const m = /(\d+)° (?:açı|nişan)/.exec((document.getElementById('guideMain') || {}).textContent || '');
+    return m ? Number(m[1]) : null;
   });
+  let son = null;
+  let ayni = 0;
+  // Sahte saatte kareler yalnız adimla() ile ilerler; bekleme süreyi kaydırır, bu yüzden tek okuma yeter
+  const denemeSayisi = sahteSaatliler.has(page) ? 1 : 400;
+  for (let k = 0; k < denemeSayisi && ayni < 6; k++) {
+    const a = await oku();
+    ayni = a !== null && a === son ? ayni + 1 : 0;
+    son = a;
+    await page.waitForTimeout(40);
+  }
+  return son === null ? 26 : son;
 }
 
 /** Oyun basışı kabul etti mi (uçuş ve yerleşme sürerken basış yok sayılır; çekiş tutamacı görünür olur). @param {import('@playwright/test').Page} page */
