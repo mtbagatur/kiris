@@ -21,6 +21,12 @@ platform :ios do
       code_sign_identity: 'Apple Distribution',
       profile_name: ENV.fetch('IOS_PROVISIONING_PROFILE_NAME')
     )
+    # TestFlight rejects a reused build number. UTC date.time ("20261212.143005") is > 1 and only
+    # grows, on CI and locally alike; KIRIS_BUILD_NUMBER overrides it. Info.plist reads
+    # CFBundleVersion from CURRENT_PROJECT_VERSION, so the value goes in as a build setting.
+    build_number = ENV['KIRIS_BUILD_NUMBER'].to_s.strip
+    build_number = Time.now.utc.strftime('%Y%m%d.%H%M%S') if build_number.empty?
+    UI.message("CFBundleVersion: #{build_number}")
     build_app(
       scheme: 'App',
       project: 'ios/App/App.xcodeproj',
@@ -29,6 +35,7 @@ platform :ios do
       output_directory: 'build',
       output_name: 'Kiris.ipa',
       clean: true,
+      xcargs: "CURRENT_PROJECT_VERSION=#{build_number}",
       export_options: {
         signingStyle: 'manual',
         teamID: ENV.fetch('IOS_TEAM_ID'),

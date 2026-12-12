@@ -40,12 +40,15 @@ Dosya yöneticisinden `index.html` dosyasına çift tıklayarak da açabilirsini
 | Yayı ger; bırakınca ok çıkar | Yaya bas, geriye sürükle, bırak | `Boşluk` (basılı tut) |
 | Kepaze açısı (22°–48°) | Sürüklemenin eğimi | `↑` / `↓` |
 | Çekişi ok harcamadan bırak | Yayı başlangıca geri getir; sağ tık | `Esc` |
-| Mekân (Bursa / Elazığ / İstanbul / İzmir) | Üstteki mekân düğmesi | `L` |
-| Dil (Türkçe / English) | Üstteki `EN` düğmesi | |
-| Ses ve titreşim aç/kapat | Sağ üstteki ses düğmesi | `M` |
-| Sabah atmosferi (Seher / Sis / Kar / Bahar) | Sağ üstteki sabah düğmesi | `V` |
+| Mekân (Bursa / Elazığ / İstanbul / İzmir) | Üstteki mekân düğmesi (telefonda ☰ menüsünde) | `L` |
+| Dil (Türkçe / English) | Üstteki `EN` düğmesi (telefonda ☰ menüsünde) | |
+| Ses ve titreşim aç/kapat | Sağ üstteki ses düğmesi (telefonda ☰ menüsünde) | `M` |
+| Sabah atmosferi (Seher / Sis / Kar / Bahar) | Sağ üstteki sabah düğmesi (telefonda ☰ menüsünde) | `V` |
+| Mesafe şeridini yeniden göster | Hedef çipine dokun | |
 | Gün bitince yeni gün | "Yeni Gün" | `Enter`, `Boşluk` veya `R` |
 | Gün sonu haritasında gezin | Taşa ya da oka dokun | `←` / `→` taşlar, `↑` / `↓` ve `1`–`0` oklar, `Esc` temizler |
+
+Ekran sakin kalır: üstte yalnız sayaç, rüzgâr ve hedef durur. Atış sonucu, mesafe şeridi, talim satırı ve ahenk serisi olayla belirir, birkaç saniye sonra söner.
 
 Kısa çekiş (klavyede 0.18 saniyeden kısa, fare ve dokunmada yaklaşık 12 pikselden az) ve 10 saniyeyi aşan tutma ok harcamaz.
 

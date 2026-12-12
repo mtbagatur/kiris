@@ -886,6 +886,131 @@
   @media(min-width:1101px) { #rangeCanvas { top:78px; } #lessonPanel { top:164px; } }
   @media(max-height:520px) { #lessonPanel { top:148px; left:auto; right:16px; transform:none; width:250px; font-size:10px; padding:6px 9px; } }
   @media(max-height:520px) { #rangeCanvas { top:76px; left:auto; right:16px; transform:none; width:250px; height:72px; } }
+
+  /* --- Sakin ekran: kalıcı yalnız üst çubuk ve hedef; gerisi olayla gelir, 2.5–4 sn sonra söner --- */
+  .hud-fade {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 480ms ease, visibility 0s linear 480ms;
+  }
+  .hud-fade.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 200ms var(--ease-out), visibility 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hud-fade { transition: opacity 160ms linear, visibility 0s linear 160ms; }
+    .hud-fade.is-shown { transition: opacity 120ms linear, visibility 0s; }
+  }
+
+  .hud-right { order: 3; }
+  .target-pill { order: 2; }
+  .hud-menu { display: contents; }
+  .menu-btn { display: none; }
+
+  button.target-pill {
+    font: inherit;
+    font-size: 0.83rem;
+    color: var(--text-main);
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: transform 140ms var(--ease-out), border-color 180ms var(--ease-out);
+  }
+  button.target-pill:active { transform: scale(0.97); }
+  button.target-pill:focus-visible { outline: 2px solid var(--dawn-gold); outline-offset: 2px; }
+  .target-short-count {
+    display: none;
+    color: var(--dawn-gold);
+    font-weight: 600;
+    font-size: 0.74rem;
+    flex-shrink: 0;
+  }
+
+  .guide-card .streak-badge { margin-bottom: 6px; }
+
+  /* Telefon: tek satır üst çubuk (marka + rüzgâr + menü), altında tek satır hedef */
+  @media (max-width: 760px) {
+    .hud-top {
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 8px;
+    }
+    .brand-pill { grid-column: 1; grid-row: 1; min-width: 0; }
+    .hud-right { grid-column: 2; grid-row: 1; position: relative; z-index: 2; gap: 6px; }
+    /* Üst çubukta üç öğe aynı boyda; dokunma alanı ::before ile 52 px'e çıkar */
+    .brand-pill, .status-pill { min-height: 40px; }
+    .menu-btn { display: flex; min-width: 40px; min-height: 40px; padding: 0; }
+    .status-pill { max-width: 150px; }
+    .hud-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 188px;
+      padding: 6px;
+      border-radius: 20px;
+      background: rgba(8, 13, 26, 0.98);
+      border: 1px solid var(--surface-border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      transform-origin: top right;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.97) translateY(-4px);
+      transition: opacity 150ms ease, transform 150ms var(--ease-out), visibility 0s linear 150ms;
+      z-index: 12;
+    }
+    .hud-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s;
+    }
+    .hud-menu .icon-btn {
+      justify-content: flex-start;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      gap: 10px;
+    }
+    .hud-menu .icon-btn::before { inset: 0; }
+    .hud-menu .icon-btn:active { background: rgba(46, 92, 230, 0.22); }
+    .hud-menu #soundLabel, .hud-menu #seasonLabel, .hud-menu #locationLabel { display: inline; }
+    #languageToggleBtn { font-weight: 600; letter-spacing: 0.04em; }
+    .target-pill {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: center;
+      width: auto;
+      max-width: 100%;
+      padding: 6px 12px;
+      min-height: 32px;
+    }
+    .target-pill .target-progress-badge, .target-pill .target-tier-tag { display: none; }
+    .target-short-count { display: inline; }
+    .target-stone-label { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    #rangeCanvas { top: calc(104px + env(safe-area-inset-top, 0px)); }
+    #lessonPanel { top: calc(190px + env(safe-area-inset-top, 0px)); }
+  }
+  @media (max-width: 400px) {
+    .target-pill { flex-wrap: nowrap; white-space: nowrap; border-radius: 999px; }
+  }
+  @media (max-width: 360px) {
+    .status-pill { max-width: 110px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hud-menu, .hud-menu.open { transform: none !important; }
+    button.target-pill:active { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -898,17 +1023,6 @@
     <span class="sr-only" data-i18n="Ok ">Ok </span><span id="arrowCountText">1 / 10</span>
   </div>
 
-  <div class="target-pill" id="targetPill" title="Sıradaki nişan taşı ve isabet payı" data-i18n-title="Sıradaki nişan taşı ve isabet payı">
-    <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--dawn-gold);">
-      <path d="M12 3l3 6v12H9V9l3-6z"/>
-      <circle cx="12" cy="3" r="1.5"/>
-    </svg>
-    <span class="target-stone-label" id="targetStoneText" data-i18n="Hedef: Siftah Taşı (360 gez)">Hedef: Siftah Taşı (360 gez)</span>
-    <span class="target-tier-tag" id="targetTierTag">±38 gez</span>
-    <span class="target-progress-badge" id="conqueredBadge" data-i18n="0 / 5 Taş">0 / 5 Taş</span>
-    <span class="streak-badge" id="streakBadge" data-i18n="Ahenk x2">Ahenk x2</span>
-  </div>
-
   <div class="hud-right">
     <div class="status-pill" id="windIndicator" title="Vadi rüzgâr yönü ve şiddeti" data-i18n-title="Vadi rüzgâr yönü ve şiddeti">
       <svg class="svg-icon wind-svg" id="windSvg" viewBox="0 0 24 24" aria-hidden="true">
@@ -916,6 +1030,12 @@
       </svg>
       <span id="windText" data-i18n="Sakin">Sakin</span><span class="wind-drift" id="windDrift"></span>
     </div>
+    <button class="icon-btn menu-btn" id="menuToggleBtn" type="button" aria-expanded="false" aria-controls="hudMenu" aria-label="Ayarlar" title="Ayarlar" data-i18n-aria-label="Ayarlar" data-i18n-title="Ayarlar">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+    <div class="hud-menu" id="hudMenu">
     <button class="icon-btn" id="locationToggleBtn" type="button" aria-label="Bursa: mekânı değiştir" title="Mekânı değiştir (Bursa / Elazığ / İstanbul / İzmir · L)" data-i18n-aria-label="Bursa: mekânı değiştir" data-i18n-title="Mekânı değiştir (Bursa / Elazığ / İstanbul / İzmir · L)">
       <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--tile-turquoise);">
         <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/>
@@ -936,17 +1056,29 @@
       <span id="soundLabel" data-i18n="Ses Açık">Ses Açık</span>
     </button>
     <button class="icon-btn" id="languageToggleBtn" type="button" aria-label="Dil: Türkçe. Switch to English" title="Switch to English">EN</button>
+    </div>
   </div>
+  <button class="target-pill" id="targetPill" type="button" aria-controls="rangeCanvas" title="Sıradaki nişan taşı ve isabet payı" data-i18n-title="Sıradaki nişan taşı ve isabet payı">
+    <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--dawn-gold);">
+      <path d="M12 3l3 6v12H9V9l3-6z"/>
+      <circle cx="12" cy="3" r="1.5"/>
+    </svg>
+    <span class="target-stone-label" id="targetStoneText" data-i18n="Hedef: Siftah Taşı (360 gez)">Hedef: Siftah Taşı (360 gez)</span>
+    <span class="target-tier-tag" id="targetTierTag">±38 gez</span>
+    <span class="target-progress-badge" id="conqueredBadge" data-i18n="0 / 5 Taş">0 / 5 Taş</span>
+    <span class="target-short-count" id="conqueredShort" aria-hidden="true">0/5</span>
+  </button>
+
 </header>
 
 <main>
 <canvas id="gameCanvas" role="img" aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi" data-i18n-aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi"></canvas>
 
 <div id="pullHandle" hidden aria-hidden="true"></div>
-<canvas id="rangeCanvas" width="680" height="172" role="img"></canvas>
-<div id="lessonPanel" role="status" aria-live="polite" aria-atomic="true"><span id="lessonTitle"></span> <span id="lessonGoal"></span></div>
+<canvas id="rangeCanvas" class="hud-fade" width="680" height="172" role="img"></canvas>
+<div id="lessonPanel" class="hud-fade" role="status" aria-live="polite" aria-atomic="true"><span id="lessonTitle"></span> <span id="lessonGoal"></span></div>
 
-<div class="hud-bottom">
+<div class="hud-bottom hud-fade" id="hudBottom">
   <div class="guide-card" id="guideCard">
     <details class="tradition-note" id="traditionNote">
       <summary id="traditionSummary" data-i18n="Bursa · Ok meydanı">Bursa · Ok meydanı</summary>
@@ -961,6 +1093,7 @@
         </dl>
       </div>
     </details>
+    <span class="streak-badge" id="streakBadge" data-i18n="Ahenk x2">Ahenk x2</span>
     <div class="guide-main" id="guideMain" data-i18n="Basılı tut: Nefes al ve Siftah Taşı'na nişan al">Basılı tut: Nefes al ve Siftah Taşı'na nişan al</div>
     <div class="guide-sub" id="guideSub" data-i18n="4 sn'de bırak • Açı: sürükle ya da ↑/↓">4 sn'de bırak • Açı: sürükle ya da ↑/↓</div>
   </div>
@@ -1063,6 +1196,7 @@
     "{0} / {1} Taş": "{0} / {1} Taş",
     "Ahenk x{0}": "Ahenk x{0}",
     "Sakin": "Sakin",
+    "Ayarlar": "Ayarlar",
     "Sert Poyraz": "Sert Poyraz",
     "Sert Lodos": "Sert Lodos",
     "Poyraz": "Poyraz",
@@ -1272,6 +1406,7 @@
     "{0} / {1} Taş": "{0} / {1} Stones",
     "Ahenk x{0}": "Rhythm x{0}",
     "Sakin": "Calm",
+    "Ayarlar": "Settings",
     "Sert Poyraz": "Strong NE",
     "Sert Lodos": "Strong SW",
     "Poyraz": "NE Wind",
@@ -1912,6 +2047,56 @@
     srStatusEl.textContent = text;
   }
 
+  // --- SAKİN EKRAN: OLAYLA GELEN, KENDİ SÖNEN BİLGİ ---
+  // Sonuç kartı, mesafe şeridi ve talim satırı olayla görünür; birkaç saniye sonra yalnız opaklıkla söner.
+  const hudBottomEl = document.getElementById('hudBottom');
+  const rangePanelEls = [document.getElementById('rangeCanvas'), document.getElementById('lessonPanel')];
+  const hudTimers = new Map();
+  function hudShow(els, ms) {
+    for (const el of [].concat(els)) {
+      clearTimeout(hudTimers.get(el));
+      hudTimers.delete(el);
+      el.classList.add('is-shown');
+      if (ms > 0) hudTimers.set(el, setTimeout(() => hudHide(el), ms));
+    }
+  }
+  function hudHide(el) {
+    hudTimers.delete(el);
+    // Okçu gelenek notunu açmışsa okurken kart sönmez
+    if (el === hudBottomEl && document.getElementById('traditionNote').open) { hudShow(el, 4000); return; }
+    el.classList.remove('is-shown');
+  }
+  let hudLastPhase = null;
+  function syncHud() {
+    if (state.phase === hudLastPhase) return;
+    const prev = hudLastPhase;
+    hudLastPhase = state.phase;
+    if (state.phase === 'INHALE' || state.phase === 'FLIGHT') {
+      hudShow([hudBottomEl, ...rangePanelEls], 0);
+    } else if (state.phase === 'DONE') {
+      hudShow(hudBottomEl, 0);
+    } else if (prev === 'FLIGHT') {
+      hudShow(hudBottomEl, 4000);
+      hudShow(rangePanelEls, 3000);
+    } else if (prev === 'SETTLE') {
+      // Sonuç kartı kendi sayacıyla söner; SETTLE → IDLE geçişi onu uzatmaz
+    } else if (prev === 'INHALE') {
+      hudShow(hudBottomEl, 2600);
+      hudShow(rangePanelEls, 1200);
+    } else if (prev === null && !state.hasInteractedOnce) {
+      // İlk açılış: yönerge ilk çekişe kadar kalır, şerit bir kez kendini gösterip söner
+      hudShow(hudBottomEl, 0);
+      hudShow(rangePanelEls, 4000);
+    } else {
+      hudShow(hudBottomEl, 4000);
+      hudShow(rangePanelEls, 4000);
+    }
+  }
+  // Ok tuşu / tekerlekle açı değişince açı satırı kısa süre görünür
+  function hudPulseGuide() {
+    if (state.phase === 'IDLE' || state.phase === 'SETTLE') hudShow(hudBottomEl, state.hasInteractedOnce ? 2500 : 0);
+  }
+
   // --- YARDIMCI MATEMATİK VE FİZİK ---
   function clamp(v, min, max) {
     return Math.max(min, Math.min(max, v));
@@ -2465,6 +2650,7 @@
       targetTierTagEl.textContent = translate("±{0} gez{1}", [targetStone.tolerance, targetStone.blindWind ? translate(" • ipucusuz") : '']);
     }
     conqueredBadgeEl.textContent = translate("{0} / {1} Taş", [state.conqueredCount, STONES.length]);
+    document.getElementById('conqueredShort').textContent = `${state.conqueredCount}/${STONES.length}`;
 
     if (state.harmonyStreak >= 2) {
       streakBadgeEl.textContent = translate("Ahenk x{0}", [state.harmonyStreak]);
@@ -3727,6 +3913,7 @@
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
         setGuideMain(translate("Açı: {0}° • Hedef: {1} ({2} gez)", [Math.round(state.targetAimDeg), tStone.name, tStone.gez]));
+        hudPulseGuide();
       }
     } else if (e.code === 'ArrowDown' && (state.phase === 'INHALE' || state.phase === 'IDLE' || state.phase === 'SETTLE')) {
       e.preventDefault();
@@ -3736,6 +3923,7 @@
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
         setGuideMain(translate("Açı: {0}° • Hedef: {1} ({2} gez)", [Math.round(state.targetAimDeg), tStone.name, tStone.gez]));
+        hudPulseGuide();
       }
     }
   });
@@ -3762,6 +3950,7 @@
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
         setGuideMain(translate("Açı: {0}° • Hedef: {1} ({2} gez)", [Math.round(state.targetAimDeg), tStone.name, tStone.gez]));
+        hudPulseGuide();
       }
     }
   }, { passive: false });
@@ -5621,8 +5810,9 @@
       const bw = hintAligned ? 46 : 36;
       ctx.save();
       ctx.globalAlpha = badgeAlpha;
-      const bx = ax + 36;
-      const by = ay - 66;
+      // Rozet okçunun arkasında, başının üstünde: yayı ve kirişi örtmez
+      const bx = ax - 34;
+      const by = ay - 104;
       ctx.fillStyle = hintAligned ? 'rgba(14, 52, 56, 0.90)' : 'rgba(7, 12, 25, 0.86)';
       ctx.strokeStyle = hintAligned ? '#7ef0e6' : (state.preAimFlashTime > 0 ? '#ffbe6b' : 'rgba(110, 152, 255, 0.45)');
       ctx.lineWidth = 1.2;
@@ -6290,12 +6480,41 @@
     const sceneTransform = state.cameraZoom === 1 ? 'none' : `scale(${state.cameraZoom.toFixed(5)})`;
     if (canvas.style.transform !== sceneTransform) canvas.style.transform = sceneTransform;
     drawRangeStrip();
+    syncHud();
     drawSky(state.width, state.height, state.dawnProgress);
     drawUludagAndBursa(state.width, state.height, state.dawnProgress);
     drawValleyAndForeground(state.width, state.height, state.dawnProgress);
 
     requestAnimationFrame(tick);
   }
+
+  // Telefonda seyrek düğmeler (mekân, sabah, ses, dil) tek menüde
+  const menuToggleBtn = document.getElementById('menuToggleBtn');
+  const hudMenuEl = document.getElementById('hudMenu');
+  function setMenuOpen(open) {
+    hudMenuEl.classList.toggle('open', open);
+    menuToggleBtn.setAttribute('aria-expanded', String(open));
+  }
+  menuToggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenuOpen(!hudMenuEl.classList.contains('open'));
+    if (e.detail > 0) menuToggleBtn.blur();
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (hudMenuEl.classList.contains('open') && !(e.target instanceof Element && e.target.closest('.hud-right'))) setMenuOpen(false);
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Escape' && hudMenuEl.classList.contains('open')) {
+      setMenuOpen(false);
+      menuToggleBtn.focus({ preventScroll: true });
+    }
+  });
+  // Hedef çipine dokununca mesafe şeridi ve talim satırı yeniden açılır
+  document.getElementById('targetPill').addEventListener('click', (e) => {
+    if (e.detail > 0) e.currentTarget.blur();
+    if (state.phase === 'DONE') return;
+    hudShow(rangePanelEls, state.phase === 'INHALE' || state.phase === 'FLIGHT' ? 0 : 4000);
+  });
 
   document.querySelector('#traditionNote summary').addEventListener('click', (e) => {
     if (e.detail > 0) e.currentTarget.blur();
