@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiriş: Feedback</title>
+<meta name="description" content="Tell the developer what you think of Kiriş.">
+<link rel="canonical" href="https://kiris.tahabagatur.com/en/feedback/">
+<link rel="alternate" hreflang="tr" href="https://kiris.tahabagatur.com/geri-bildirim">
+<link rel="alternate" hreflang="en" href="https://kiris.tahabagatur.com/en/feedback/">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/site.css">
+<meta name="theme-color" content="#060a14">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/en/"><img src="/img/icon.png" alt="" width="36" height="36">Kiriş</a>
+  <a class="lang" href="/geri-bildirim" lang="tr" hreflang="tr">Türkçe</a>
+</header>
+<main class="wrap doc">
+  <h1>Feedback</h1>
+  <p>Kiriş grows with what players tell me. Which city would you like to see, where did you get stuck, what did you enjoy? Your note goes straight to me, Taha.</p>
+  <form class="form" action="/api/feedback" method="post" accept-charset="utf-8">
+    <input type="hidden" name="lang" value="en">
+    <label>Your message
+      <textarea name="message" required minlength="3" maxlength="2000" rows="7"></textarea>
+    </label>
+    <label>How can I reach you? <span>Optional: an email address or Telegram username. If you leave it empty, I can't reply.</span>
+      <input type="text" name="contact" maxlength="200" autocomplete="email" inputmode="email">
+    </label>
+    <div class="trap" aria-hidden="true">
+      <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <button class="btn play" type="submit">Send</button>
+  </form>
+  <p class="fine">Only what you type into this form is passed to me through Telegram. Details: <a href="/en/privacy/">Privacy</a>.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Taha Bağatur</span>
+    <a href="/en/">Home</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="https://github.com/mtbagatur/kiris">Source code</a>
+  </div>
+</footer>
+</body>
+</html>

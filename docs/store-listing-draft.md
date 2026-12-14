@@ -9,7 +9,7 @@
 - İkincil kategori: **None / boş**
 - Yaş derecelendirmesi: App Store Connect formunda aşağıdaki yanıtları gir; Apple'ın hesapladığı bölgesel derecelendirmeyi kaydet. Beklenen global sonuç, silah içeriği sıklığına göre değişebilir.
 - İkon: `assets/store/kiris-icon-1024.png` (1024×1024, alfa kanalı yok); Taha son marka kontrolünü yapacak.
-- Ekran görüntüleri: `assets/store/screenshots/` altı — Playwright Chromium, 6.9″ ve 6.5″ Apple piksel boyutlarında. Bunlar simülatör/gerçek cihaz yakalaması değildir; App Store Connect'e yüklemeden önce TestFlight görünümüyle karşılaştır.
+- Ekran görüntüleri: güncel sakin ekran `assets/store/screenshots-v2/` (1290×2796, `npm run site:screenshots`); eski kalabalık HUD `assets/store/screenshots/` altı — Playwright Chromium, 6.9″ ve 6.5″ Apple piksel boyutlarında. Bunlar simülatör/gerçek cihaz yakalaması değildir; App Store Connect'e yüklemeden önce TestFlight görünümüyle karşılaştır.
 
 ## Açıklama (Türkçe)
 

@@ -25,3 +25,4 @@ gelisim.md
 .env
 .env.*
 kiris-ios-signing/
+.wrangler/

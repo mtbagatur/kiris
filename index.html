@@ -581,6 +581,21 @@
     gap: 14px;
   }
 
+  .end-feedback {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 0.78rem;
+  }
+
+  .end-feedback a {
+    display: inline-block;
+    padding: 8px 6px;
+    color: var(--text-warm);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 190, 107, 0.45);
+    text-underline-offset: 3px;
+  }
+
   .modal-note {
     font-size: 0.80rem;
     color: var(--text-warm);
@@ -1147,6 +1162,7 @@
       <button class="icon-btn" id="endLanguageToggleBtn" type="button" aria-label="Dil: Türkçe. Switch to English" title="Switch to English">EN</button>
       <button class="btn-primary" id="restartBtn" type="button" data-i18n="Yeni Gün">Yeni Gün</button>
     </div>
+    <p class="end-feedback"><a id="feedbackLink" href="https://kiris.tahabagatur.com/geri-bildirim" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="Bir şey söylemek ister misin? Geri bildirim">Bir şey söylemek ister misin? Geri bildirim</a></p>
   </div>
 </div>
 
@@ -1309,6 +1325,7 @@
     "Basılı tut: Nefes al ve Siftah Taşı'na nişan al": "Yayı ger • Nefes al, tut, bırak",
     "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "Geri dön: iptal · Klavye: Boşluk, ↑/↓",
     "Gün tamam": "Gün tamam",
+    "Bir şey söylemek ister misin? Geri bildirim": "Bir şey söylemek ister misin? Geri bildirim",
     "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.": "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.",
     "Vurulan Taş & Tam İsabet": "Vurulan Taş & Tam İsabet",
     "0 / 5 taş": "0 / 5 taş",
@@ -1519,6 +1536,7 @@
     "Basılı tut: Nefes al ve Siftah Taşı'na nişan al": "Draw • Breathe in, hold, release",
     "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "Return: cancel · Keys: Space, ↑/↓",
     "Gün tamam": "Day complete",
+    "Bir şey söylemek ister misin? Geri bildirim": "Anything to tell me? Send feedback",
     "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.": "All ten arrows have reached the valley. When your mind feels settled, close this window and return to your day.",
     "Vurulan Taş & Tam İsabet": "Stones Reached & Bullseyes",
     "0 / 5 taş": "0 / 5 stones",
@@ -1591,6 +1609,10 @@
     for (const attr of ['title', 'aria-label']) {
       document.querySelectorAll('[data-i18n-' + attr + ']').forEach(el => { el.setAttribute(attr, translate(el.getAttribute('data-i18n-' + attr))); });
     }
+    // Feedback opens the website in the system browser; the game itself sends nothing.
+    document.getElementById('feedbackLink').href = language === 'tr'
+      ? 'https://kiris.tahabagatur.com/geri-bildirim'
+      : 'https://kiris.tahabagatur.com/en/feedback/';
     for (const id of ['languageToggleBtn', 'endLanguageToggleBtn']) {
       const btn = document.getElementById(id);
       btn.textContent = language === 'tr' ? 'EN' : 'TR';

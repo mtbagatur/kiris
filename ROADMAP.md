@@ -337,3 +337,6 @@ CSP & Kısıtlar: Tek `<script>` bloğu, inline event handler (`onclick=` vb.) y
 - Çok oyunculu veya çevrimiçi sıralama tablosu (sakinlik ve dış servis yasağı nedeniyle kapsam dışı).
 - Farklı yay türleri (Tirkeş yayı, Puta yayı, uzun mesafe yayı) envanter seçimi.
 - Gerçek zamanlı Bursa hava durumu entegrasyonu (çevrimdışı çalışma ilkesi nedeniyle kapsam dışı).
+
+- (13.12, Taha, acil değil) Şehirlere göre hava/detay çeşitliliği (Bursa dışı: Harput, İstanbul, İzmir); site metni de yalnız Bursa değil.
+- (13.12, Taha) Konum: nefes/tefekkür/sakinleşme odaklı; "kafan doluyken rahatla". Tıbbi iddia yok.
