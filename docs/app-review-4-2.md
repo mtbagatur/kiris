@@ -6,14 +6,15 @@ Kaynak: [Apple App Review Guidelines — 4.2 Minimum Functionality](https://deve
 
 ## Uygulanan kontroller
 
-- [x] Oyun, HTML/CSS/JavaScript dosyaları uygulama paketine gömülü olarak açılır; ağ erişimi veya uzaktan URL yoktur.
+- [x] Oyun, HTML/CSS/JavaScript dosyaları uygulama paketine gömülü olarak açılır ve ağsız çalışır. Yalnız iki dış bağlantı vardır (gizlilik, geri bildirim); oyuncu dokununca web sitesi uygulamanın dışında açılır.
 - [x] İlk açılışta sunucu, üyelik, indirme, reklam ya da ödeme gerekmez.
+- [x] Gizlilik politikası bağlantısı uygulama içinde: telefon menüsü ve gün sonu ekranı (5.1.1(i)).
 - [x] Tam bir oyun döngüsü vardır: 10 ok, dokunarak çekiş/açı ayarı, ses ve dokunsal geri bildirim, beş hedef ve doğal bitiş ekranı.
 - [x] Oyun durumunu değiştiren gerçek dokunma girdisi ve cihaz haptikleri vardır; statik içerik ekranı değildir.
 - [x] iOS durum çubuğu, güvenli alan, arka plan/ön plan ve ekranın uykuya geçmesi ele alınmıştır.
 - [x] Hareket azaltma tercihi oyunun animasyonlarında korunur.
 - [x] İnceleme sırasında çevrimdışı açılış ve tam turun gösterilmesi planlanmıştır.
-- [x] App Review notlarına uygulamanın ağsız çalıştığı, oyunun temel kontrolünün basılı tutma ve bırakma olduğu ve inceleme adımları eklenmelidir.
+- [x] App Review notu taslağı hazır: `store-listing-draft.md`, son bölüm.
 
 ## İnceleme öncesi elle doğrula
 
@@ -22,7 +23,10 @@ Kaynak: [Apple App Review Guidelines — 4.2 Minimum Functionality](https://deve
 - [ ] Arka plana geçişte çekişin iptali, sesin susması ve dönüşte zaman sıçramaması.
 - [ ] iPhone gerçek cihazında Dynamic Island/çentik ve yatay/dikey güvenli alan kontrolü.
 - [ ] Store listing ekran görüntülerinin gerçek uygulama görünümüyle uyuşması.
-- [ ] Uygulama adı müsaitliği ve bundle ID Taha tarafından App Store Connect kaydıyla eşleştirilmesi.
+- [x] Uygulama adı ve bundle ID App Store Connect kaydıyla eşleşti (12.12.2026).
+- [ ] Durum çubuğunda saat ve pil gece göğünde açık renk okunuyor.
+- [ ] Dili İngilizce olan iPhone'da oyun İngilizce açılıyor.
+- [ ] Gizlilik ve geri bildirim bağlantıları Safari'de açılıyor, geri dönünce oyun sürüyor.
 
 ## Kalan ürün riski
 
