@@ -279,7 +279,7 @@ async function inisiBekleSahte(page, okNo) {
   for (let k = 0; k < 40; k++) {
     await adimla(page, 250);
     const d = await durum(page);
-    const indi = okNo < TOPLAM_OK ? d.ok === `${okNo + 1} / ${TOPLAM_OK}` : !/veriliyor/.test(d.rehber);
+    const indi = okNo < TOPLAM_OK ? d.ok === `${okNo + 1} / ${TOPLAM_OK}` : !/veriliyor|Breathe out/.test(d.rehber);
     if (indi) return d;
   }
   throw new Error(`${okNo}. ok 10 sn oyun zamanında yere inmedi`);

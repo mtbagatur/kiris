@@ -5,5 +5,11 @@
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#060a14"
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "overlaysWebView": true
+    }
   }
 }

@@ -588,7 +588,9 @@
   }
 
   .end-feedback a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 8px 6px;
     color: var(--text-warm);
     text-decoration: underline;
@@ -921,6 +923,7 @@
   .hud-right { order: 3; }
   .target-pill { order: 2; }
   .hud-menu { display: contents; }
+  .menu-only { display: none; text-decoration: none; }
   .menu-btn { display: none; }
 
   button.target-pill {
@@ -997,6 +1000,7 @@
       font-size: 0.84rem;
       gap: 10px;
     }
+    .hud-menu .menu-only { display: flex; }
     .hud-menu .icon-btn::before { inset: 0; }
     .hud-menu .icon-btn:active { background: rgba(46, 92, 230, 0.22); }
     .hud-menu #soundLabel, .hud-menu #seasonLabel, .hud-menu #locationLabel { display: inline; }
@@ -1015,6 +1019,14 @@
     .target-stone-label { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     #rangeCanvas { top: calc(104px + env(safe-area-inset-top, 0px)); }
     #lessonPanel { top: calc(190px + env(safe-area-inset-top, 0px)); }
+  }
+  /* Yatay telefon: uzun hedef adı rüzgâr hapının altına girmesin, sayaç kısa yazılır */
+  @media (max-height: 520px) {
+    .target-pill .target-progress-badge { display: none; }
+    .target-short-count { display: inline; }
+    .target-pill { flex-shrink: 1; }
+    .target-stone-label { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    #rangeCanvas, #lessonPanel { right: calc(16px + env(safe-area-inset-right, 0px)); }
   }
   @media (max-width: 400px) {
     .target-pill { flex-wrap: nowrap; white-space: nowrap; border-radius: 999px; }
@@ -1070,7 +1082,13 @@
       </svg>
       <span id="soundLabel" data-i18n="Ses Açık">Ses Açık</span>
     </button>
-    <button class="icon-btn" id="languageToggleBtn" type="button" aria-label="Dil: Türkçe. Switch to English" title="Switch to English">EN</button>
+    <button class="icon-btn" id="languageToggleBtn" type="button" aria-label="EN: Switch to English" title="Switch to English">EN</button>
+    <a class="icon-btn menu-only" id="menuPrivacyLink" href="https://kiris.tahabagatur.com/gizlilik" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/>
+      </svg>
+      <span data-i18n="Gizlilik">Gizlilik</span>
+    </a>
     </div>
   </div>
   <button class="target-pill" id="targetPill" type="button" aria-controls="rangeCanvas" title="Sıradaki nişan taşı ve isabet payı" data-i18n-title="Sıradaki nişan taşı ve isabet payı">
@@ -1159,10 +1177,10 @@
     <p id="lessonSummary"></p>
     <div class="modal-footer-row">
       <p class="modal-note" id="endReflection" data-i18n="“Okçunun ilk hedefi, taştan önce kendi nefesidir.”">“Okçunun ilk hedefi, taştan önce kendi nefesidir.”</p>
-      <button class="icon-btn" id="endLanguageToggleBtn" type="button" aria-label="Dil: Türkçe. Switch to English" title="Switch to English">EN</button>
+      <button class="icon-btn" id="endLanguageToggleBtn" type="button" aria-label="EN: Switch to English" title="Switch to English">EN</button>
       <button class="btn-primary" id="restartBtn" type="button" data-i18n="Yeni Gün">Yeni Gün</button>
     </div>
-    <p class="end-feedback"><a id="feedbackLink" href="https://kiris.tahabagatur.com/geri-bildirim" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="Bir şey söylemek ister misin? Geri bildirim">Bir şey söylemek ister misin? Geri bildirim</a></p>
+    <p class="end-feedback"><a id="feedbackLink" href="https://kiris.tahabagatur.com/geri-bildirim" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="Bir şey söylemek ister misin? Geri bildirim">Bir şey söylemek ister misin? Geri bildirim</a> <a id="endPrivacyLink" href="https://kiris.tahabagatur.com/gizlilik" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="Gizlilik">Gizlilik</a></p>
   </div>
 </div>
 
@@ -1325,8 +1343,9 @@
     "Basılı tut: Nefes al ve Siftah Taşı'na nişan al": "Yayı ger • Nefes al, tut, bırak",
     "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "Geri dön: iptal · Klavye: Boşluk, ↑/↓",
     "Gün tamam": "Gün tamam",
+    "Gizlilik": "Gizlilik",
     "Bir şey söylemek ister misin? Geri bildirim": "Bir şey söylemek ister misin? Geri bildirim",
-    "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.": "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.",
+    "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.": "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa güne dönebilirsin.",
     "Vurulan Taş & Tam İsabet": "Vurulan Taş & Tam İsabet",
     "0 / 5 taş": "0 / 5 taş",
     "En Uzak Atış": "En Uzak Atış",
@@ -1536,8 +1555,9 @@
     "Basılı tut: Nefes al ve Siftah Taşı'na nişan al": "Draw • Breathe in, hold, release",
     "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "Return: cancel · Keys: Space, ↑/↓",
     "Gün tamam": "Day complete",
+    "Gizlilik": "Privacy",
     "Bir şey söylemek ister misin? Geri bildirim": "Anything to tell me? Send feedback",
-    "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.": "All ten arrows have reached the valley. When your mind feels settled, close this window and return to your day.",
+    "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.": "All ten arrows have reached the valley. When your mind feels settled, return to your day.",
     "Vurulan Taş & Tam İsabet": "Stones Reached & Bullseyes",
     "0 / 5 taş": "0 / 5 stones",
     "En Uzak Atış": "Farthest Shot",
@@ -1595,13 +1615,30 @@
     "Kiriş: {0} sabahında geleneksel okçuluk sahnesi": "Kiriş: traditional archery at dawn in {0}"
   }
 };
+  // Klavyesi ve faresi olmayan telefonda klavye ipuçlarının yerine geçen metinler (aynı anahtarlar).
+  const TOUCH_TEXT = {
+    tr: {
+      "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger": "Yaydan geriye çek, hazır olunca bırak",
+      "Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓": "Yaydan geriye çek, hazır olunca bırak",
+      "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "Yaydan geriye çek • Geri getirirsen iptal",
+      "Taş veya ok seç · ←/→ · 1–0": "Taşa veya oka dokun"
+    },
+    en: {
+      "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger": "Pull back from the bow, release when ready",
+      "Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓": "Pull back from the bow, release when ready",
+      "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "Pull back from the bow • Return to cancel",
+      "Taş veya ok seç · ←/→ · 1–0": "Tap a stone or arrow"
+    }
+  };
+  const touchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const LANGUAGE_KEY = 'kiris_dil_v1';
   let language = (() => {
     try { const saved = localStorage.getItem(LANGUAGE_KEY); if (saved === 'tr' || saved === 'en') return saved; } catch (e) {}
     return (navigator.languages?.[0] || navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
   })();
   function translate(key, values = []) {
-    return I18N[language][key].replace(/\{(\d+)\}/g, (_, i) => String(values[Number(i)]));
+    const text = (touchOnly && TOUCH_TEXT[language][key]) || I18N[language][key];
+    return text.replace(/\{(\d+)\}/g, (_, i) => String(values[Number(i)]));
   }
   function localizeDocument() {
     document.documentElement.lang = language;
@@ -1613,10 +1650,15 @@
     document.getElementById('feedbackLink').href = language === 'tr'
       ? 'https://kiris.tahabagatur.com/geri-bildirim'
       : 'https://kiris.tahabagatur.com/en/feedback/';
+    for (const id of ['menuPrivacyLink', 'endPrivacyLink']) {
+      document.getElementById(id).href = language === 'tr'
+        ? 'https://kiris.tahabagatur.com/gizlilik'
+        : 'https://kiris.tahabagatur.com/en/privacy/';
+    }
     for (const id of ['languageToggleBtn', 'endLanguageToggleBtn']) {
       const btn = document.getElementById(id);
       btn.textContent = language === 'tr' ? 'EN' : 'TR';
-      btn.setAttribute('aria-label', language === 'tr' ? 'Dil: Türkçe. Switch to English' : 'Language: English. Türkçeye geç');
+      btn.setAttribute('aria-label', language === 'tr' ? 'EN: Switch to English' : 'TR: Türkçeye geç');
       btn.title = language === 'tr' ? 'Switch to English' : 'Türkçeye geç';
     }
   }
@@ -1668,7 +1710,7 @@
   const isNativeApp = Boolean(window.KirisNative && window.KirisNative.Capacitor.isNativePlatform());
   if (isNativeApp) {
     const { StatusBar, Style, App, KeepAwake } = window.KirisNative;
-    StatusBar.setStyle({ style: Style.Light }).catch(() => {});
+    StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
     StatusBar.setOverlaysWebView({ overlay: true }).catch(() => {});
     KeepAwake.keepAwake().catch(() => {});
     App.addListener('appStateChange', ({ isActive }) => {
@@ -3743,7 +3785,15 @@
     if (state.phase !== 'IDLE' && state.phase !== 'SETTLE') return;
     const bow = bowScreenPoint();
     // Forgiving 128px hit region around the archer, not the entire landscape.
-    if (Math.hypot(e.clientX-bow.x, e.clientY-bow.y) > 64) return;
+    if (Math.hypot(e.clientX-bow.x, e.clientY-bow.y) > 64) {
+      // Boşa basan oyuncu cevapsız kalmasın: kısa süre nereden çekeceğini söyle (sonuç kartının üstüne yazma)
+      if (state.phase === 'IDLE') {
+        setGuideMain(translate("Basılı tut: Nefes al ve Siftah Taşı'na nişan al"));
+        setGuideSub(translate("Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger"));
+        hudPulseGuide();
+      }
+      return;
+    }
     state.activePointerId = e.pointerId;
     state.activePointerType = e.pointerType || 'mouse';
     startInhale(e.clientY);
@@ -6523,7 +6573,10 @@
     if (e.detail > 0) menuToggleBtn.blur();
   });
   document.addEventListener('pointerdown', (e) => {
-    if (hudMenuEl.classList.contains('open') && !(e.target instanceof Element && e.target.closest('.hud-right'))) setMenuOpen(false);
+    if (hudMenuEl.classList.contains('open') && !(e.target instanceof Element && e.target.closest('.hud-right'))) {
+      setMenuOpen(false);
+      if (e.target === canvas) e.stopPropagation(); // kapatan dokunuş yayı germesin
+    }
   }, true);
   document.addEventListener('keydown', (e) => {
     if (e.code === 'Escape' && hudMenuEl.classList.contains('open')) {
