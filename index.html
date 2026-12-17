@@ -2269,6 +2269,8 @@
   }
 
   // --- WEB AUDIO API: RECORDINGS, VALLEY AMBIENCE AND SOFT DIGITAL ACCENTS ---
+  // Çekiş katmanlarının (nefes, gıcırtı, tını) ortak seviyesi; üst üste binince yormasın (Aralık 2026).
+  const DRAW_LEVEL = .5;
   const sound = {
     ctx:null, enabled:true, initialized:false, masterGain:null, echoBus:null,
     windBodyFilter:null, windBodyGain:null, windAirFilter:null, windAirGain:null, leafFilter:null, leafGain:null,
@@ -2408,9 +2410,10 @@
       if(!this.enabled)return;this.resume();if(!this.ctx)return;
       this.stopBowDraw();this.stopExhale();this.stopFlight();
       const now=this.ctx.currentTime;
-      const breath=this.sample('inhale',.78),creak=this.sample('creak',.16,{loop:true});
+      const breath=this.sample('inhale',.78*DRAW_LEVEL),creak=this.sample('creak',.16*DRAW_LEVEL,{loop:true});
       // Soft original Kiriş harmonic aura that blooms gently near the calm hold window.
-      const harmOscs=[[293.66,.015],[440,.009],[587.33,.0053]].map(([f,peak])=>{
+      const harmOscs=[[293.66,.015],[440,.009],[587.33,.0053]].map(([f,full])=>{
+        const peak=full*DRAW_LEVEL;
         const o=this.ctx.createOscillator(),g=this.ctx.createGain();
         o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,now);o.connect(g).connect(this.masterGain);o.start(now);return {o,g,peak};
       });
@@ -2422,8 +2425,8 @@
       // Let a quick full pull finish one calm inhale before the quiet hold; fade bow creak cleanly on hold.
       const breathing=elapsedSec<2.85;
       const drawing=moving&&strength<.96&&(!state.inhaleFromKeyboard||elapsedSec<2.75);
-      if(!n.breath.ended)n.breath.gain.gain.setTargetAtTime(breathing?.78:0,now,.045);
-      n.creak.gain.gain.setTargetAtTime(drawing?.14+.56*clamp(strength,0,1):0,now,drawing?.05:.09);
+      if(!n.breath.ended)n.breath.gain.gain.setTargetAtTime(breathing?.78*DRAW_LEVEL:0,now,.045);
+      n.creak.gain.gain.setTargetAtTime(drawing?(.14+.56*clamp(strength,0,1))*DRAW_LEVEL:0,now,drawing?.05:.09);
       n.creak.src.playbackRate.setTargetAtTime(.92+.16*clamp(strength,0,1),now,.08);
       const closeness=Math.exp(-Math.pow((inhaleSec-IDEAL_INHALE)/((breathWin||.55)*1.15),2));
       for(const {g,peak} of n.harmOscs)g.gain.setTargetAtTime(.0001+closeness*peak,now,.08);

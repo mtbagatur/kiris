@@ -18,15 +18,16 @@ Kaynak: [Apple App Review Guidelines — 4.2 Minimum Functionality](https://deve
 
 ## İnceleme öncesi elle doğrula
 
-- [ ] TestFlight kurulumundan sonra Uçak Modu açıkken soğuk başlatma ve tam 10 oklu tur.
+- [x] Uçak Modu açıkken tam 10 oklu tur (17.12.2026, derleme 20261217.001109).
+- [ ] Uçak Modu açıkken soğuk başlatma.
 - [ ] Sessiz düğmesi, haptik, VoiceOver/erişilebilirlik odağı ve `Reduce Motion` açıkken oynanış.
 - [ ] Arka plana geçişte çekişin iptali, sesin susması ve dönüşte zaman sıçramaması.
 - [ ] iPhone gerçek cihazında Dynamic Island/çentik ve yatay/dikey güvenli alan kontrolü.
 - [ ] Store listing ekran görüntülerinin gerçek uygulama görünümüyle uyuşması.
 - [x] Uygulama adı ve bundle ID App Store Connect kaydıyla eşleşti (12.12.2026).
-- [ ] Durum çubuğunda saat ve pil gece göğünde açık renk okunuyor.
-- [ ] Dili İngilizce olan iPhone'da oyun İngilizce açılıyor.
-- [ ] Gizlilik ve geri bildirim bağlantıları Safari'de açılıyor, geri dönünce oyun sürüyor.
+- [x] Durum çubuğunda saat ve pil gece göğünde açık renk okunuyor.
+- [x] Dili İngilizce olan iPhone'da oyun İngilizce açılıyor.
+- [x] Gizlilik ve geri bildirim bağlantıları Safari'de açılıyor, geri dönünce oyun sürüyor. (Üçü de 17.12.2026, derleme 20261217.001109.)
 
 ## Kalan ürün riski
 
