@@ -1,0 +1,5 @@
+Kiriş is a complete offline archery game. No account, network connection, ads, or purchases.
+
+How to play: touch the archer's bow in the lower part of the screen, drag back (down and to the left), then release. The drag distance sets the draw and its slope sets the aim. A round is ten arrows and ends with the "Day complete" screen; continuous play takes about two minutes.
+
+The menu (top right) changes location, morning, sound, and language, and links to the privacy policy. Privacy and feedback links open our website outside the app, only when tapped. The game itself sends no data.

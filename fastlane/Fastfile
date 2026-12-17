@@ -55,4 +55,63 @@ platform :ios do
       )
     end
   end
+
+  # App Store page. MAGAZA_KIP=kontrol only reads; doldur writes; SUBMIT_FOR_REVIEW=true also submits.
+  lane :magaza do
+    require 'tmpdir'
+    require File.expand_path('magaza', __dir__)
+    root = File.expand_path('..', __dir__)
+    mode = ENV.fetch('MAGAZA_KIP', 'kontrol')
+    submit = ENV['SUBMIT_FOR_REVIEW'] == 'true'
+    number = ENV.fetch('BUILD_NUMBER')
+    version = '1.0'
+    UI.user_error!("Bilinmeyen kip: #{mode}") unless %w[kontrol doldur].include?(mode)
+    UI.user_error!('İncelemeye göndermek için kip doldur olmalı') if submit && mode != 'doldur'
+
+    api_key = connect_api_key
+    app = Magaza.app
+    report = -> { Magaza.report(Magaza.app, version, number).each { |name, value| UI.message("#{name}: #{value}") } }
+    report.call
+    next if mode == 'kontrol'
+
+    build = Magaza.ready_build(app, version, number)
+    common = {
+      api_key: api_key,
+      app_identifier: Magaza::APP_ID,
+      app_version: version,
+      skip_binary_upload: true,
+      force: true,
+      precheck_include_in_app_purchases: false
+    }
+    upload_to_app_store(
+      **common,
+      metadata_path: File.join(root, 'fastlane/metadata'),
+      screenshots_path: Magaza.stage_screenshots(File.join(root, 'assets/store/screenshots'), Dir.mktmpdir),
+      overwrite_screenshots: true,
+      app_rating_config_path: File.join(root, 'fastlane/age_rating.json'),
+      price_tier: 0,
+      initial_availability_territories: Magaza.territories,
+      automatic_release: false,
+      run_precheck_before_submit: false,
+      submit_for_review: false
+    )
+    Magaza.finish(app, build, notes: File.read(File.join(root, 'fastlane/review_notes.txt')), phone: ENV['ASC_REVIEW_PHONE'])
+    report.call
+    next unless submit
+
+    UI.user_error!('İnceleme telefonu yok, gönderilmedi') unless Magaza.phone?(app)
+    upload_to_app_store(
+      **common,
+      build_number: build.version,
+      skip_metadata: true,
+      skip_screenshots: true,
+      automatic_release: false,
+      submission_information: { export_compliance_uses_encryption: false },
+      submit_for_review: true
+    )
+    # A failed precheck skips the submission without failing the run.
+    sent = app.get_in_progress_review_submissions(platform: 'IOS').any?
+    UI.user_error!('Gönderim doğrulanamadı, App Store Connect sayfasına bak') unless sent
+    UI.success('İncelemeye gönderildi; onaydan sonra yayın elle yapılır')
+  end
 end

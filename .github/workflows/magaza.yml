@@ -1,0 +1,53 @@
+name: Mağaza
+
+on:
+  workflow_dispatch:
+    inputs:
+      kip:
+        description: kontrol yalnız okur; doldur App Store Connect alanlarını yazar
+        required: true
+        type: choice
+        options: [kontrol, doldur]
+        default: kontrol
+      build_number:
+        description: Sürüme bağlanacak derleme
+        required: true
+        type: string
+        default: '20261217.005303'
+      submit_for_review:
+        description: Doldurduktan sonra Apple incelemesine gönder
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: magaza
+  cancel-in-progress: false
+
+jobs:
+  magaza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - run: gem install fastlane -v 2.243.0 --no-document
+      - name: App Store Connect
+        env:
+          LC_ALL: C.UTF-8
+          LANG: C.UTF-8
+          FASTLANE_SKIP_UPDATE_CHECK: 'true'
+          FASTLANE_OPT_OUT_USAGE: 'true'
+          MAGAZA_KIP: ${{ inputs.kip }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+          SUBMIT_FOR_REVIEW: ${{ inputs.submit_for_review }}
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_REVIEW_PHONE: ${{ secrets.ASC_REVIEW_PHONE }}
+        run: fastlane ios magaza

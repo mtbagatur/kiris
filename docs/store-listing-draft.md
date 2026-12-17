@@ -9,7 +9,8 @@
 - İkincil kategori: **None / boş**
 - Yaş derecelendirmesi: App Store Connect formunda aşağıdaki yanıtları gir; Apple'ın hesapladığı bölgesel derecelendirmeyi kaydet. Beklenen global sonuç, silah içeriği sıklığına göre değişebilir.
 - Fiyat: ücretsiz.
-- Ülkeler: ilk sürümde AB dışındaki ülkeler.
+- Ülkeler: ilk sürümde AB dışındaki ülkeler; Çin ve Vietnam da kapalı, çünkü oralarda oyun ruhsatı gerekir ([Apple](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/)).
+- Yükleme: `Mağaza` iş akışı bu metinlerin `fastlane/metadata/` altındaki kopyasını yazar. `kontrol` yalnız okur, `doldur` alanları yazar; incelemeye gönderme ayrı kutudur ve kapalı gelir.
 - Digital Services Act beyanı: **This is not a trader account**.
 - İkon: `assets/store/kiris-icon-1024.png` (1024×1024, alfa kanalı yok); Taha son marka kontrolünü yapacak.
 - Ekran görüntüleri: `assets/store/screenshots/tr/` ve `assets/store/screenshots/en/`, dörder adet, 1290×2796 px (6.9″). Gerçek oyun, `npm run store:screenshots` ile Chromium'da üretilir; yüklemeden önce TestFlight görünümüyle karşılaştır. 6.9″ seti verilince 6.5″ istenmez.
