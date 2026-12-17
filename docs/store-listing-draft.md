@@ -8,6 +8,9 @@
 - Birincil kategori: **Games**
 - İkincil kategori: **None / boş**
 - Yaş derecelendirmesi: App Store Connect formunda aşağıdaki yanıtları gir; Apple'ın hesapladığı bölgesel derecelendirmeyi kaydet. Beklenen global sonuç, silah içeriği sıklığına göre değişebilir.
+- Fiyat: ücretsiz.
+- Ülkeler: ilk sürümde AB dışındaki ülkeler.
+- Digital Services Act beyanı: **This is not a trader account**.
 - İkon: `assets/store/kiris-icon-1024.png` (1024×1024, alfa kanalı yok); Taha son marka kontrolünü yapacak.
 - Ekran görüntüleri: `assets/store/screenshots/tr/` ve `assets/store/screenshots/en/`, dörder adet, 1290×2796 px (6.9″). Gerçek oyun, `npm run store:screenshots` ile Chromium'da üretilir; yüklemeden önce TestFlight görünümüyle karşılaştır. 6.9″ seti verilince 6.5″ istenmez.
 
@@ -46,7 +49,7 @@ Kiriş is a focused challenge with a natural ending. There are no streaks, rewar
 - TR: `okçuluk,ok,nefes,Uludağ,kemankeş,yay`
 - EN: `archery,arrow,breathing,focus,Turkish,bow`
 
-Her dil için virgülle ayrılmış alanı App Store Connect karakter sınırında ayrıca kontrol et. Marka adı müsaitliği doğrulanmış değildir.
+Her dil için virgülle ayrılmış alanı App Store Connect karakter sınırında ayrıca kontrol et.
 
 **Yerelleştirme:** Arayüz Türkçe ve İngilizcedir; ilk açılışta cihazın dilini izler, menüden değişir. İki dil `Info.plist` içinde `CFBundleLocalizations` ile bildirilir. Mağaza sayfası iki dilde açılabilir.
 
