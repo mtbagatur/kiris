@@ -23,7 +23,7 @@ serverHazir().then(async () => {
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
     baseURL: `http://127.0.0.1:${port}`,
-    viewport: { width: 430, height: 932 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: 'tr-TR',
+    viewport: { width: 430, height: 932 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: process.env.KIRIS_DIL === 'en' ? 'en-US' : 'tr-TR',
   });
   const page = await context.newPage();
   await oyunuAc(page, { sahteSaat: true });
